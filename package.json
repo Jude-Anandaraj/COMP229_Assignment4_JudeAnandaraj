@@ -1,0 +1,38 @@
+{
+  "name": "myportfolio",
+  "version": "1.0.0",
+  "description": "COMP229 Assignment 3 - Full stack MERN portfolio (Jude Anandaraj)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "server": "nodemon --watch server --watch config --watch server.js --exec \"node --env-file-if-exists=.env server.js\"",
+    "client": "npm --prefix client run dev",
+    "dev": "concurrently -n server,client \"npm run server\" \"npm run client\"",
+    "build": "npm --prefix client run build",
+    "seed": "node --env-file-if-exists=.env server/seed.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "body-parser": "^2.3.0",
+    "compression": "^1.8.2",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "express-jwt": "^8.5.1",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "lodash": "^4.18.1",
+    "mongoose": "^9.11.4",
+    "serverless-http": "^4.0.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^8.0.6",
+    "@babel/preset-env": "^8.0.6",
+    "babel-loader": "^10.1.1",
+    "concurrently": "^10.0.5",
+    "nodemon": "^3.1.14"
+  }
+}

@@ -1,0 +1,31 @@
+# Netlify settings for my portfolio (React frontend + Express API)
+
+[build]
+  # Install the client packages and build the React app into client/dist.
+  # --include=dev is needed because vite is a dev dependency and
+  # npm skips those when NODE_ENV=production.
+  command = "npm ci --prefix client --include=dev && npm run build"
+  publish = "client/dist"
+  # The Express API runs as a serverless function (netlify/functions/api.js)
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# API and sign in / sign out requests go to the function.
+# /api and /auth stay in the path, so the Express routes do not change.
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/api/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/auth/*"
+  to = "/.netlify/functions/api/auth/:splat"
+  status = 200
+
+# Every other url is a React page (React Router), so serve index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
