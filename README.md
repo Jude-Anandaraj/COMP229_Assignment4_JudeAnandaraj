@@ -1,7 +1,12 @@
-# My Portfolio - COMP229 Assignment 3
+# My Portfolio - COMP229 Assignment 4
 
 Full stack MERN portfolio (MongoDB, Express, React, Node) by Jude Anandaraj.
-The React frontend (Assignment 1) is connected to the Express + MongoDB backend (Assignment 2).
+The React frontend (Assignment 1) is connected to the Express + MongoDB backend (Assignment 2),
+with sign in, user roles and admin CRUD (Assignment 3). Assignment 4 deploys it to the cloud.
+
+- Live site: https://jude-portfolio-a4.netlify.app
+- GitHub: https://github.com/Jude-Anandaraj/COMP229_Assignment4_JudeAnandaraj
+- Deployment screenshots: `docs/screenshots/part3-deployment/`
 
 ## Deployment (Netlify)
 
@@ -14,7 +19,8 @@ The whole app is deployed on Netlify:
   Every other url is a React page.
 - The database is MongoDB Atlas. Netlify needs these environment variables:
   `MONGODB_URI`, `JWT_SECRET`, `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `NODE_ENV=production`.
-- Every push to the `main` branch on GitHub deploys the site again automatically.
+- Every push to the `main` branch on GitHub deploys the site again automatically,
+  and every pull request gets a Deploy Preview.
 
 ## How to run
 
@@ -38,6 +44,15 @@ npm run dev
 
 `npm start` runs only the backend.
 
+4. The projects and education entries are stored in the database. To add (or update) them, run:
+
+```bash
+npm run seed
+```
+
+It saves the entries from `server/data/portfolioContent.js`. An entry with the same title is
+updated, not duplicated, and nothing else in the database is changed.
+
 ## Server status and connected database
 
 - The terminal prints a summary when the server is ready: the server url, the database
@@ -46,8 +61,9 @@ npm run dev
   connected database, collections, and every API route with who can use it.
 - `GET /api/status` returns the same information as JSON (a health check).
 - No passwords are ever shown, only the cluster host and the database name.
-- When deployed with `NODE_ENV=production`, the status page is turned off: `/` returns a short
-  welcome message and `/api/status` only says whether the server and database are ok.
+- On the deployed site (`NODE_ENV=production`) the status page is turned off: `/` is the React
+  website, and `/api/status` only says whether the server and database are ok
+  (`{"server":"ok","database":"ok"}`).
 
 ## Admin account (hardcoded)
 
@@ -58,6 +74,8 @@ When the server connects to MongoDB it creates the admin account in the `users` 
 - Password: `Admin@12345`
 
 (These can be changed with `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `.env`.)
+These defaults are only for running it locally. On the deployed site the admin password is set
+with the `ADMIN_PASSWORD` environment variable in Netlify, so it is not in the code.
 Everyone else signs up on the Sign up page and always gets the `user` role.
 
 ## User roles
@@ -95,6 +113,11 @@ Protected routes need the header `Authorization: Bearer <token>`.
 - `client/src/context/AuthContext.jsx` - signed in user and role (React context state)
 - `client/src/components/ProtectedRoute.jsx` - pages that need sign in
 - `client/src/pages/Signin.jsx`, `Signup.jsx` - the auth forms
-- `client/src/components/RecordManager.jsx` - project and qualification records (read for users, add/edit/delete for admin)
+- `client/src/pages/Projects.jsx`, `Education.jsx` - projects and qualifications from the database
+  (read for users, add/edit/delete for the admin)
+- `client/src/components/useRecords.js` - loads the records from the API into React state
+- `client/src/components/RecordForm.jsx` - the admin's add / edit form
+- `client/src/components/AdminActions.jsx` - the admin's Edit and Delete buttons (Delete asks first)
+- `client/src/components/SignInPrompt.jsx` - shown to visitors instead of the records
 - `client/src/pages/Contact.jsx` - the contact form now saves to the `contacts` collection
 - `client/src/pages/Messages.jsx` - contact messages (admin can edit/delete)
