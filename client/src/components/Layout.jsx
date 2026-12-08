@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 import { profile } from "../data/siteContent.js";
@@ -90,7 +90,10 @@ export default function Layout() {
         </nav>
       </header>
       <main id="content" className="site-main">
-        <Outlet />
+        {/* Pages are loaded on demand (see App.jsx), so show a short message while one downloads */}
+        <Suspense fallback={<p className="page">Loading page...</p>}>
+          <Outlet />
+        </Suspense>
       </main>
       <footer className="site-footer">
         <p>

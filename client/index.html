@@ -10,10 +10,21 @@
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!--
+      Performance: load the Google Fonts stylesheet without blocking the page.
+      It downloads as a "preload" and becomes a stylesheet when it is ready,
+      so the text shows straight away in a fallback font (display=swap).
+      The <noscript> version is for browsers with JavaScript turned off.
+    -->
     <link
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,680&family=Outfit:wght@400;500;600&display=swap"
-      rel="stylesheet"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,680&family=Outfit:wght@400;500;600&display=swap" />
+    </noscript>
     <title>Jude Anandaraj | Game Programmer</title>
   </head>
   <body>

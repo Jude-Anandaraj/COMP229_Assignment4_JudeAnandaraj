@@ -20,7 +20,14 @@ export default function About() {
 
       <div className="about-layout">
         <figure className="portrait">
-          <img src="/images/jude.png" alt="Portrait of Jude Anandaraj" />
+          {/* This photo is the biggest thing on the page, so the browser should load it first */}
+          <img
+            src="/images/jude.webp"
+            alt="Portrait of Jude Anandaraj"
+            width="720"
+            height="900"
+            fetchPriority="high"
+          />
           <figcaption>{profile.legalName}</figcaption>
         </figure>
         <div>

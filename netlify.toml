@@ -24,6 +24,21 @@
   to = "/.netlify/functions/api/auth/:splat"
   status = 200
 
+# Performance: browser caching.
+# Vite puts a hash in the names of the built JS and CSS files (for example
+# index-B4x9Qe.js), so a changed file always gets a new name. That means the
+# browser can keep these files for a year without asking the server again.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# The images do not have a hash in their names, so they are kept for 30 days.
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
 # Every other url is a React page (React Router), so serve index.html
 [[redirects]]
   from = "/*"

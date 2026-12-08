@@ -1,15 +1,21 @@
+import { lazy } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
-import About from "./pages/About.jsx";
-import Contact from "./pages/Contact.jsx";
-import Education from "./pages/Education.jsx";
 import Home from "./pages/Home.jsx";
-import Messages from "./pages/Messages.jsx";
-import Projects from "./pages/Projects.jsx";
-import Services from "./pages/Services.jsx";
-import Signin from "./pages/Signin.jsx";
-import Signup from "./pages/Signup.jsx";
+
+// Performance: the home page is loaded right away because most visitors start there.
+// The other pages are loaded only when the user opens them (React lazy), so
+// Vite puts each one in its own small JavaScript file instead of one big file.
+// The <Suspense> that shows "Loading page..." while a page downloads is in Layout.jsx.
+const About = lazy(() => import("./pages/About.jsx"));
+const Contact = lazy(() => import("./pages/Contact.jsx"));
+const Education = lazy(() => import("./pages/Education.jsx"));
+const Messages = lazy(() => import("./pages/Messages.jsx"));
+const Projects = lazy(() => import("./pages/Projects.jsx"));
+const Services = lazy(() => import("./pages/Services.jsx"));
+const Signin = lazy(() => import("./pages/Signin.jsx"));
+const Signup = lazy(() => import("./pages/Signup.jsx"));
 
 /*
  * The router is the only place that decides which page is on screen.

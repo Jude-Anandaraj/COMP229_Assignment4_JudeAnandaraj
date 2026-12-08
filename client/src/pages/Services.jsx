@@ -20,9 +20,17 @@ export default function Services() {
         <p className="lede">Programming, web, games, and 3D assets.</p>
       </header>
       <div className="service-grid">
-        {services.map((service) => (
+        {services.map((service, index) => (
           <article className="service-card" key={service.id}>
-            <img src={service.image} alt={service.imageAlt} />
+            {/* The first two images are at the top of the page. The others load when the user scrolls down.
+                The first image is the biggest thing on screen, so the browser loads it first. */}
+            <img
+              src={service.image}
+              alt={service.imageAlt}
+              loading={index < 2 ? "eager" : "lazy"}
+              fetchPriority={index === 0 ? "high" : "auto"}
+              decoding="async"
+            />
             <h2>{service.title}</h2>
             <p>{service.summary}</p>
           </article>
