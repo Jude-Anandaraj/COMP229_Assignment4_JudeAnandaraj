@@ -5,3 +5,6 @@ client/dist
 .DS_Store
 *.log
 .env
+# Cypress output (the videos and screenshots for the report are copied to docs/)
+cypress/videos
+cypress/screenshots

@@ -11,6 +11,9 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # Cypress (end-to-end tests) is only used on my computer, so Netlify
+  # should not download the Cypress app during the build.
+  CYPRESS_INSTALL_BINARY = "0"
 
 # API and sign in / sign out requests go to the function.
 # /api and /auth stay in the path, so the Express routes do not change.

@@ -6,7 +6,10 @@ with sign in, user roles and admin CRUD (Assignment 3). Assignment 4 deploys it 
 
 - Live site: https://jude-portfolio-a4.netlify.app
 - GitHub: https://github.com/Jude-Anandaraj/COMP229_Assignment4_JudeAnandaraj
-- Deployment screenshots: `docs/screenshots/part3-deployment/`
+- Part I, testing (screenshots and videos): `docs/screenshots/part1-testing/`
+- Part II, performance (Lighthouse before / after): `docs/screenshots/part2-performance/`
+- Part III, deployment screenshots: `docs/screenshots/part3-deployment/`
+- Part IV, CI/CD demo: `docs/screenshots/part4-cicd/`
 
 ## Deployment (Netlify)
 
@@ -52,6 +55,31 @@ npm run seed
 
 It saves the entries from `server/data/portfolioContent.js`. An entry with the same title is
 updated, not duplicated, and nothing else in the database is changed.
+
+## Testing
+
+Unit tests (Vitest + React Testing Library, `client/src/tests/`). They use fake server answers,
+so the backend does not need to be running:
+
+```bash
+npm test
+```
+
+End-to-end tests (Cypress, `cypress/e2e/`). They open the deployed site in Chrome and record a
+video of every test file in `cypress/videos`:
+
+```bash
+npm run cy:run     # run all tests (headless Chrome)
+npm run cy:open    # open the Cypress app and watch the tests
+```
+
+- The admin tests run only with the admin password: `CYPRESS_ADMIN_PASSWORD=... npm run cy:run`
+  (Windows PowerShell: `$env:CYPRESS_ADMIN_PASSWORD="..."; npm run cy:run`).
+- To test a local copy instead of the live site: `CYPRESS_BASE_URL=http://localhost:5173 npm run cy:run`.
+- If Cypress says its app is not installed, run `npx cypress install` once.
+- The tests do not change the live database (the contact form save is answered by `cy.intercept`).
+
+Results, screenshots and videos: `docs/screenshots/part1-testing/`.
 
 ## Server status and connected database
 
