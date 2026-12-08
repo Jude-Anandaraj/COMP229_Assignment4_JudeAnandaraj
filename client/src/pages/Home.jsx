@@ -102,7 +102,7 @@ export default function Home() {
         <p>
           This portfolio is now live on Netlify. The React site and the Express API are deployed
           together, the data is stored in MongoDB Atlas, and every change merged into the main
-          branch on GitHub is deployed automatically.
+          branch on GitHub is deployed automatically. (CI/CD Demo)
         </p>
       </section>
 
