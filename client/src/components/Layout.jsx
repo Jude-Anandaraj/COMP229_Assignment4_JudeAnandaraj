@@ -91,7 +91,7 @@ export default function Layout() {
       </header>
       <main id="content" className="site-main">
         {/* Pages are loaded on demand (see App.jsx), so show a short message while one downloads */}
-        <Suspense fallback={<p className="page">Loading page...</p>}>
+        <Suspense fallback={<p className="page page-loading">Loading page...</p>}>
           <Outlet />
         </Suspense>
       </main>
