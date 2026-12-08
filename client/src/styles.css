@@ -181,6 +181,12 @@ p {
   padding: 2.5rem 0 4rem;
 }
 
+/* The "Loading page..." message fills the screen, so the footer stays
+   below it and does not jump down when the page appears */
+.page-loading {
+  min-height: 100vh;
+}
+
 .site-footer {
   padding: 1.4rem 6vw 1.8rem;
   background: var(--pine-deep);
