@@ -14,4 +14,13 @@ export default defineConfig({
       "/auth": backend,
     },
   },
+  // Unit tests (npm test): Vitest runs the files in src/tests in a fake
+  // browser (jsdom), and setup.js adds the extra expect() checks.
+  test: {
+    environment: "jsdom",
+    setupFiles: "./src/tests/setup.js",
+    include: ["src/tests/**/*.test.{js,jsx}"],
+    // "tree" lists every test under its file and describe() block
+    reporters: ["tree"],
+  },
 });
