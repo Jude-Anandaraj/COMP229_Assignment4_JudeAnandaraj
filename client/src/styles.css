@@ -277,6 +277,25 @@ p {
   font-weight: 600;
 }
 
+/* Home page: "Latest update" card (CI/CD demo) */
+.latest-update {
+  margin-top: 2rem;
+  padding: 1.3rem 1.6rem 1.4rem;
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.latest-update h2 {
+  margin: 0 0 0.4rem;
+}
+
+.latest-update p:last-child {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
 /* Home page: mission statement */
 .mission {
   margin: 2.5rem 0;
