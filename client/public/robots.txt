@@ -1,0 +1,3 @@
+# Search engines can visit every page of the portfolio.
+User-agent: *
+Allow: /

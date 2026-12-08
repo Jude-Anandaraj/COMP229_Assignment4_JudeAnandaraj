@@ -14,7 +14,7 @@ const projectFields = [
   { name: "role", label: "My role", type: "textarea" },
   { name: "outcome", label: "Outcome", type: "textarea" },
   { name: "description", label: "Short description", type: "textarea" },
-  { name: "image", label: "Image path", placeholder: "/images/no-way-out.png", half: true },
+  { name: "image", label: "Image path", placeholder: "/images/no-way-out.webp", half: true },
   { name: "imageAlt", label: "Image description", half: true },
   { name: "href", label: "Live link", placeholder: "https://...", half: true },
   { name: "completion", label: "Completion date", type: "date", half: true },
@@ -83,13 +83,21 @@ export default function Projects() {
           {!loading && !error && projects.length === 0 && <p>No projects yet.</p>}
 
           <div className="project-list">
-            {projects.map((project) => (
+            {projects.map((project, index) => (
               <article
                 className="project-card"
                 key={project._id}
                 style={project.image ? undefined : { gridTemplateColumns: "1fr" }}
               >
-                {project.image && <img src={project.image} alt={project.imageAlt || ""} />}
+                {/* Only the first project image is on screen at the start, the rest load on scroll */}
+                {project.image && (
+                  <img
+                    src={project.image}
+                    alt={project.imageAlt || ""}
+                    loading={index === 0 ? "eager" : "lazy"}
+                    decoding="async"
+                  />
+                )}
                 <div className="project-copy">
                   {project.kind && <p className="kicker">{project.kind}</p>}
                   <h2>{project.title}</h2>

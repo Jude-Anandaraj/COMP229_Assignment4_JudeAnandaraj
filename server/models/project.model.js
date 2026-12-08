@@ -32,7 +32,7 @@ const ProjectSchema = new mongoose.Schema({
   },
   // Extra details shown on the Projects page
   kind: { type: String, trim: true }, // e.g. "Escape-room game"
-  image: { type: String, trim: true }, // e.g. "/images/no-way-out.png"
+  image: { type: String, trim: true }, // e.g. "/images/no-way-out.webp"
   imageAlt: { type: String, trim: true },
   tools: [{ type: String, trim: true }], // e.g. ["Unity", "C#"]
   role: { type: String, trim: true },
