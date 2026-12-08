@@ -95,6 +95,17 @@ export default function Home() {
         </div>
       </section>
 
+      {/* New content for the Assignment 4 CI/CD demo (added on the cicd-demo branch) */}
+      <section className="latest-update" aria-labelledby="update-heading">
+        <p className="kicker">Latest update · December 2026</p>
+        <h2 id="update-heading">Deployed with CI/CD</h2>
+        <p>
+          This portfolio is now live on Netlify. The React site and the Express API are deployed
+          together, the data is stored in MongoDB Atlas, and every change merged into the main
+          branch on GitHub is deployed automatically.
+        </p>
+      </section>
+
       <section className="mission" aria-labelledby="mission-heading">
         <p className="kicker">Mission</p>
         <h2 id="mission-heading">What I am aiming at</h2>
